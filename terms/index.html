@@ -7,29 +7,39 @@
     <title>Terms of Service — Keyword Discovery</title>
     <meta
       name="description"
-      content="Terms of Service for Keyword Discovery covering authorized operator scope, Google APIs Terms of Service compliance, and disclaimers."
+      content="Terms of Service for Keyword Discovery covering authorized scope, Google API compliance, and statistical estimate disclaimers."
     />
     <link rel="canonical" href="https://817650294.xyz/terms/" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (() => {
+        try {
+          const s = localStorage.getItem("kd-theme");
+          const t =
+            s === "light" || s === "dark"
+              ? s
+              : matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = t;
+          document.documentElement.style.colorScheme = t;
+        } catch {}
+      })();
+    </script>
     <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="/assets/theme.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/">
-          <img
-            class="brand-mark"
-            src="/assets/favicon.svg"
-            alt=""
-            width="30"
-            height="30"
-          />
+    <header class="global-nav">
+      <div class="container global-nav-inner">
+        <a class="global-brand" href="/">
+          <img src="/assets/favicon.svg" alt="" width="18" height="18" />
           <span>Keyword Discovery</span>
         </a>
-        <nav class="site-nav" aria-label="Primary">
-          <ul>
+        <nav aria-label="Global">
+          <ul class="global-links">
             <li><a href="/">Overview</a></li>
             <li><a href="/#capabilities">Capabilities</a></li>
             <li><a href="/#architecture">Data &amp; Security</a></li>
@@ -37,116 +47,143 @@
             <li><a href="/terms/" aria-current="page">Terms</a></li>
           </ul>
         </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span data-theme-label>Dark</span>
+        </button>
       </div>
     </header>
 
-    <main id="main-content" class="container doc-layout">
-      <header class="doc-header">
-        <span class="eyebrow">Terms of Service · 이용약관</span>
-        <h1>Keyword Discovery Terms of Service</h1>
-        <p class="doc-meta">
-          Effective Date / 시행일: 2026-12-08 · Application: <strong>Keyword Discovery</strong> ·
-          Operator: ragtimelab (<a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a>)
-        </p>
-        <p>
-          These Terms of Service govern the use of <strong>Keyword Discovery</strong> and its
-          informational website at <code>https://817650294.xyz</code>.
-        </p>
-      </header>
-
-      <div class="doc-grid">
-        <nav class="toc" aria-label="Table of contents">
-          <h2>Contents</h2>
-          <ol>
-            <li><a href="#scope">Authorized Scope</a></li>
-            <li><a href="#compliance">Acceptable Use &amp; API Compliance</a></li>
-            <li><a href="#estimates">Nature of Keyword Estimates</a></li>
-            <li><a href="#privacy-link">Privacy &amp; Data Handling</a></li>
+    <div class="sub-nav" role="navigation" aria-label="Section">
+      <div class="container sub-nav-inner">
+        <a class="sub-nav-title" href="/">Keyword Discovery</a>
+        <div class="sub-nav-actions">
+          <ul class="sub-nav-links">
+            <li><a href="#scope">Scope</a></li>
+            <li><a href="#compliance">Compliance</a></li>
             <li><a href="#contact">Contact</a></li>
-          </ol>
-        </nav>
-
-        <article class="doc-article">
-          <section class="doc-section" id="scope">
-            <h2>1. Authorized Scope / 이용 범위</h2>
-            <p>
-              Keyword Discovery is a private, internal software tool operated exclusively by
-              ragtimelab for keyword research and Google Ads campaign planning on the
-              operator&apos;s own authorized Google Ads account. The software is not offered as a
-              public multi-tenant SaaS or third-party reselling platform.
-            </p>
-            <p>
-              Keyword Discovery는 운영자 본인의 승인된 Google Ads 계정에서 키워드 수요를 조사하기
-              위한 내부용 소프트웨어이며, 불특정 다수에게 공개되는 상용 대행 서비스가 아닙니다.
-            </p>
-          </section>
-
-          <section class="doc-section" id="compliance">
-            <h2>2. Acceptable Use &amp; Google API Compliance / 허용 범위 및 정책 준수</h2>
-            <p>
-              Use of Keyword Discovery is subject to the
-              <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>, the
-              <a href="https://developers.google.com/google-ads/api/docs/terms">
-                Google Ads API Terms and Conditions
-              </a>
-              , and the
-              <a href="https://developers.google.com/terms/api-services-user-data-policy">
-                Google API Services User Data Policy
-              </a>
-              .
-            </p>
-            <ul>
-              <li>
-                The application processes text-based keyword search metrics only and must not be
-                used for scraping, automated policy evasion, or unauthorized account access.
-              </li>
-              <li>
-                The application does not generate, edit, host, or distribute images, video, or
-                prohibited content of any kind.
-              </li>
-            </ul>
-          </section>
-
-          <section class="doc-section" id="estimates">
-            <h2>3. Nature of Keyword Estimates / 추정 지표의 한계</h2>
-            <p>
-              Search volume, competition indices, and bid estimates retrieved from the Google Ads
-              API and Naver Search Ads API are statistical estimates provided by the respective
-              platforms. They do not guarantee future ad impressions, click-through rates, or
-              campaign performance.
-            </p>
-          </section>
-
-          <section class="doc-section" id="privacy-link">
-            <h2>4. Privacy &amp; Data Handling / 개인정보 및 데이터 처리</h2>
-            <p>
-              Details on Google OAuth 2.0 data access, local storage security, and revocation
-              procedures are governed by the
-              <a href="/privacy/">Keyword Discovery Privacy Policy</a>.
-            </p>
-          </section>
-
-          <section class="doc-section" id="contact">
-            <h2>5. Contact / 문의</h2>
-            <p>
-              Questions regarding these Terms of Service or Keyword Discovery may be sent to
-              <a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a>.
-            </p>
-          </section>
-        </article>
+          </ul>
+          <a class="sub-nav-cta" href="/privacy/">Privacy Policy</a>
+        </div>
       </div>
+    </div>
+
+    <main id="main-content">
+      <section class="doc-hero">
+        <div class="container">
+          <p class="hero-eyebrow">Terms of Service</p>
+          <h1>Keyword Discovery Terms of Service</h1>
+          <p class="doc-meta">
+            Effective Date: December 8, 2026 · Application: <strong>Keyword Discovery</strong> ·
+            Website: <code>https://817650294.xyz/</code>
+          </p>
+          <p class="doc-intro">
+            These Terms of Service govern the use of <strong>Keyword Discovery</strong> and its
+            informational documentation site at <code>https://817650294.xyz/</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="doc-body">
+        <div class="container doc-grid">
+          <nav class="doc-toc" aria-label="Table of contents">
+            <h2>Contents</h2>
+            <ol>
+              <li><a href="#scope">Authorized Scope</a></li>
+              <li><a href="#compliance">Acceptable Use &amp; API Compliance</a></li>
+              <li><a href="#estimates">Nature of Keyword Estimates</a></li>
+              <li><a href="#privacy-link">Privacy &amp; Data Handling</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ol>
+          </nav>
+
+          <article class="doc-article">
+            <section class="doc-section" id="scope">
+              <h2>1. Authorized Scope</h2>
+              <p>
+                Keyword Discovery is a private, internal research application operated exclusively
+                for keyword demand analysis and Google Ads search campaign planning on the
+                operator&apos;s own authorized Google Ads account. The software is not offered as a
+                public multi-tenant service or third-party reselling platform.
+              </p>
+            </section>
+
+            <section class="doc-section" id="compliance">
+              <h2>2. Acceptable Use &amp; Google API Compliance</h2>
+              <p>
+                Use of Keyword Discovery is subject to the
+                <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>, the
+                <a href="https://developers.google.com/google-ads/api/docs/terms">
+                  Google Ads API Terms and Conditions
+                </a>
+                , and the
+                <a href="https://developers.google.com/terms/api-services-user-data-policy">
+                  Google API Services User Data Policy
+                </a>
+                .
+              </p>
+              <ul>
+                <li>
+                  The application processes text-based keyword search metrics only and must not be
+                  used for scraping, automated policy evasion, or unauthorized account access.
+                </li>
+                <li>
+                  The application does not generate, host, or distribute images, video, or
+                  prohibited content of any kind.
+                </li>
+              </ul>
+            </section>
+
+            <section class="doc-section" id="estimates">
+              <h2>3. Nature of Keyword Estimates</h2>
+              <p>
+                Search volume, competition indices, and bid ranges retrieved from the Google Ads API
+                are statistical estimates provided by Google. They do not guarantee future ad
+                impressions, click-through rates, or campaign performance.
+              </p>
+            </section>
+
+            <section class="doc-section" id="privacy-link">
+              <h2>4. Privacy &amp; Data Handling</h2>
+              <p>
+                Details regarding Google OAuth 2.0 data access, local storage security, and access
+                revocation are governed by the
+                <a href="/privacy/">Keyword Discovery Privacy Policy</a>.
+              </p>
+            </section>
+
+            <section class="doc-section" id="contact">
+              <h2>5. Contact</h2>
+              <p>
+                Questions regarding these Terms of Service or Keyword Discovery may be directed to
+                the application operator at <code>ragtimelab@gmail.com</code>.
+              </p>
+            </section>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <strong>Keyword Discovery</strong> · Operated by ragtimelab ·
-          <a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a>
-        </div>
-        <div class="footer-links">
-          <a href="/">Overview</a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms of Service</a>
+      <div class="container">
+        <div class="footer-legal">
+          <span>Keyword Discovery · Terms of Service</span>
+          <span>
+            <a href="/">Overview</a> · <a href="/privacy/">Privacy Policy</a> ·
+            <a href="/terms/">Terms of Service</a>
+          </span>
         </div>
       </div>
     </footer>

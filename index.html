@@ -4,32 +4,42 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Keyword Discovery — Google Ads &amp; Search Demand Research Tool</title>
+    <title>Keyword Discovery — Google Ads Keyword Planning Tool</title>
     <meta
       name="description"
-      content="Keyword Discovery is an operator-only keyword research and search demand comparison tool using the Google Ads API KeywordPlanIdeaService for search campaign planning and content research."
+      content="Keyword Discovery is a private operator-only keyword research tool powered by the Google Ads API KeywordPlanIdeaService for search campaign planning and demand analysis."
     />
     <link rel="canonical" href="https://817650294.xyz/" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      (() => {
+        try {
+          const s = localStorage.getItem("kd-theme");
+          const t =
+            s === "light" || s === "dark"
+              ? s
+              : matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = t;
+          document.documentElement.style.colorScheme = t;
+        } catch {}
+      })();
+    </script>
     <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="/assets/theme.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/">
-          <img
-            class="brand-mark"
-            src="/assets/favicon.svg"
-            alt=""
-            width="30"
-            height="30"
-          />
+    <header class="global-nav">
+      <div class="container global-nav-inner">
+        <a class="global-brand" href="/">
+          <img src="/assets/favicon.svg" alt="" width="18" height="18" />
           <span>Keyword Discovery</span>
         </a>
-        <nav class="site-nav" aria-label="Primary">
-          <ul>
+        <nav aria-label="Global">
+          <ul class="global-links">
             <li><a href="/" aria-current="page">Overview</a></li>
             <li><a href="#capabilities">Capabilities</a></li>
             <li><a href="#architecture">Data &amp; Security</a></li>
@@ -37,134 +47,154 @@
             <li><a href="/terms/">Terms</a></li>
           </ul>
         </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span data-theme-label>Dark</span>
+        </button>
       </div>
     </header>
 
+    <div class="sub-nav" role="navigation" aria-label="Section">
+      <div class="container sub-nav-inner">
+        <a class="sub-nav-title" href="/">Keyword Discovery</a>
+        <div class="sub-nav-actions">
+          <ul class="sub-nav-links">
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#preview">Sample Output</a></li>
+            <li><a href="#architecture">Security</a></li>
+            <li><a href="#compliance">Compliance</a></li>
+          </ul>
+          <a class="sub-nav-cta" href="/privacy/">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+
     <main id="main-content">
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <span class="eyebrow">Operator-Only Keyword Planning Tool · Google Ads API</span>
-            <h1>Keyword Discovery</h1>
-            <p class="hero-lead">
-              <strong>Keyword Discovery</strong> is a personal macOS CLI and desktop keyword
-              research application built and operated by <strong>ragtimelab</strong> to compare
-              search demand across Google and Naver and plan Google Ads search campaigns.
-            </p>
-            <p class="hero-sub">
-              <strong>Keyword Discovery</strong>는 운영자(ragtimelab) 1인이 자신의 macOS 환경에서
-              Google Ads API와 네이버 검색광고 데이터를 비교해 검색 광고 캠페인 키워드 후보와
-              콘텐츠 주제를 조사하는 읽기 전용 내부 도구입니다. 본 공개 안내 사이트는 로그인을
-              요구하지 않으며 사용자 데이터를 수집하지 않습니다.
-            </p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="/privacy/">Privacy Policy / 개인정보처리방침</a>
-              <a class="btn btn-secondary" href="#architecture">How Data Is Handled</a>
-              <a class="btn btn-secondary" href="/terms/">Terms of Service</a>
-            </div>
+      <section class="tile tile-light hero-tile">
+        <div class="container">
+          <p class="hero-eyebrow">Google Ads API · Keyword Planning Read-Only</p>
+          <h1 class="hero-title">Keyword Discovery</h1>
+          <p class="hero-lead">
+            Clear search demand metrics for campaign planning, kept strictly private.
+          </p>
+          <p class="hero-body">
+            Keyword Discovery is a single-operator desktop keyword research application that
+            queries the official Google Ads API to evaluate monthly search demand, competition
+            indices, and bid ranges on the operator&apos;s own Google Ads account. This public
+            website provides documentation only, requires no login, and collects no visitor data.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/privacy/">Read Privacy Policy</a>
+            <a class="btn btn-secondary-pill" href="#architecture">How Data Is Handled</a>
           </div>
 
-          <aside class="summary-card" aria-label="Application overview">
-            <h2>Application Profile</h2>
-            <dl class="spec-list">
-              <div class="spec-row">
+          <div class="product-showcase" aria-label="Application profile summary">
+            <div class="showcase-bar">
+              <div class="showcase-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="showcase-label">Application Profile · Read-Only Planning Scope</span>
+            </div>
+            <dl class="showcase-specs">
+              <div class="spec-cell">
                 <dt>Application Name</dt>
                 <dd>Keyword Discovery</dd>
               </div>
-              <div class="spec-row">
-                <dt>Operator</dt>
-                <dd>ragtimelab (Single Operator)</dd>
+              <div class="spec-cell">
+                <dt>Access Model</dt>
+                <dd>Single Operator Only</dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-cell">
                 <dt>Google API Scope</dt>
-                <dd><code>adwords</code> (Planning Read-Only)</dd>
+                <dd><code>adwords</code></dd>
               </div>
-              <div class="spec-row">
-                <dt>Runtime</dt>
-                <dd>Local macOS CLI &amp; SQLite</dd>
-              </div>
-              <div class="spec-row">
+              <div class="spec-cell">
                 <dt>Public Web Login</dt>
-                <dd><span class="badge-ok">None Required</span></dd>
-              </div>
-              <div class="spec-row">
-                <dt>Support Contact</dt>
-                <dd><a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a></dd>
+                <dd>None Required</dd>
               </div>
             </dl>
-          </aside>
+          </div>
         </div>
       </section>
 
-      <section class="section" id="capabilities">
+      <section class="tile tile-dark" id="capabilities">
         <div class="container">
-          <div class="section-header">
-            <h2>Core Capabilities / 핵심 기능</h2>
+          <div class="section-head">
+            <h2>Focused on keyword planning.</h2>
             <p>
-              Keyword Discovery uses official keyword planning endpoints strictly for research and
-              campaign preparation on the operator&apos;s own Google Ads account.
+              Built exclusively around official read-only keyword planning endpoints with clear
+              operational boundaries.
             </p>
           </div>
 
-          <div class="card-grid">
-            <article class="card">
-              <span class="card-tag">Google Ads API</span>
+          <div class="utility-grid">
+            <article class="utility-card">
+              <span class="card-kicker">Google Ads API</span>
               <h3>Keyword Idea Generation</h3>
               <p>
-                Queries <code>KeywordPlanIdeaService.GenerateKeywordIdeas</code> for Korean and
-                regional seed terms to discover relevant search candidates for Google Ads search
-                campaigns.
+                Calls <code>KeywordPlanIdeaService.GenerateKeywordIdeas</code> for operator-entered
+                seed terms to discover relevant search candidates for Google Ads search campaigns.
               </p>
             </article>
 
-            <article class="card">
-              <span class="card-tag">12-Month Demand</span>
-              <h3>Historical Search Volume Metrics</h3>
+            <article class="utility-card">
+              <span class="card-kicker">12-Month Demand</span>
+              <h3>Historical Search Metrics</h3>
               <p>
-                Queries <code>KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics</code> to
-                inspect 12-month monthly estimated search volume, competition indices, and
-                top-of-page bid ranges.
+                Calls <code>KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics</code> to review
+                12-month estimated search volume trends, competition indices, and top-of-page bid
+                estimates.
               </p>
             </article>
 
-            <article class="card">
-              <span class="card-tag">Cross-Engine</span>
-              <h3>Google &amp; Naver Demand Comparison</h3>
+            <article class="utility-card">
+              <span class="card-kicker">Editorial Planning</span>
+              <h3>Demand Prioritization</h3>
               <p>
-                Normalizes Google Ads keyword metrics alongside Naver Search Ads and Data Lab trend
-                signals to prioritize high-intent topics for owned WordPress and Naver channels.
+                Organizes keyword estimates by seasonality, competition, and search intent to guide
+                search campaign structure and original content planning.
               </p>
             </article>
 
-            <article class="card">
-              <span class="card-tag">Strict Boundary</span>
-              <h3>Read-Only Planning Scope</h3>
+            <article class="utility-card">
+              <span class="card-kicker">Strict Boundary</span>
+              <h3>Read-Only Execution</h3>
               <p>
-                Does not create or mutate campaigns, budgets, or billing settings via API. All ad
-                delivery and billing controls remain managed directly inside the official Google Ads
-                console.
+                Never creates, edits, or pauses campaigns, budgets, or billing settings via API. All
+                account and billing management stays inside the official Google Ads console.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="preview">
+      <section class="tile tile-parchment" id="preview">
         <div class="container">
-          <div class="section-header">
-            <h2>Local Research Output Preview / 로컬 조사 출력 예시</h2>
+          <div class="section-head">
+            <h2>Illustrative research view.</h2>
             <p>
-              Illustrative sample of the local CLI comparison view used by the operator to evaluate
-              campaign keywords and editorial subtopics (KR · Korean · Google Search).
+              Representative example of normalized text metrics inspected locally by the operator
+              during search campaign preparation.
             </p>
           </div>
 
-          <div class="preview-shell">
-            <div class="preview-bar">
-              <span class="preview-cmd">co expand &quot;실손보험&quot; --google</span>
-              <span class="preview-note">Illustrative sample · Runs locally on operator macOS</span>
+          <div class="table-card">
+            <div class="table-card-header">
+              <span class="table-card-title">Keyword Planning Output Sample</span>
+              <span class="table-card-meta">Illustrative data · Text metrics only</span>
             </div>
-
             <div
               class="table-wrapper"
               tabindex="0"
@@ -173,39 +203,39 @@
             >
               <table class="data-table">
                 <caption id="sample-table-caption">
-                  Sample normalized keyword demand comparison between Google Ads Keyword Planning
-                  estimates and Naver Search Ads monthly query counts.
+                  Illustrative keyword demand comparison showing monthly average search volume,
+                  competition index, top-of-page bid range, and planning action.
                 </caption>
                 <thead>
                   <tr>
                     <th scope="col">Candidate Keyword</th>
-                    <th scope="col">Google Avg/mo</th>
-                    <th scope="col">Naver PC+MO/mo</th>
+                    <th scope="col" class="num">Avg Monthly Searches</th>
                     <th scope="col">Competition</th>
+                    <th scope="col" class="num">Top-of-Page Bid</th>
                     <th scope="col">Planning Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">실손보험</th>
-                    <td class="num">5,400</td>
-                    <td class="num">21,140</td>
-                    <td>High</td>
-                    <td>Broad seed term</td>
+                    <th scope="row">cloud backup software</th>
+                    <td class="num">14,800</td>
+                    <td>High (82)</td>
+                    <td class="num">$4.10 – $11.80</td>
+                    <td>Broad reference seed</td>
                   </tr>
                   <tr>
-                    <th scope="row">실손보험 청구서류</th>
-                    <td class="num">1,000</td>
-                    <td class="num">3,030</td>
-                    <td>Medium</td>
-                    <td>Search campaign &amp; guide candidate</td>
+                    <th scope="row">encrypted cloud backup</th>
+                    <td class="num">2,900</td>
+                    <td>Medium (54)</td>
+                    <td class="num">$2.65 – $7.40</td>
+                    <td>Primary ad group candidate</td>
                   </tr>
                   <tr>
-                    <th scope="row">실손보험 청구기간</th>
-                    <td class="num">390</td>
-                    <td class="num">1,420</td>
-                    <td>Low</td>
-                    <td>Long-tail subtopic candidate</td>
+                    <th scope="row">small business backup plan</th>
+                    <td class="num">720</td>
+                    <td>Low (21)</td>
+                    <td class="num">$1.45 – $3.90</td>
+                    <td>Long-tail guide &amp; ad target</td>
                   </tr>
                 </tbody>
               </table>
@@ -214,55 +244,55 @@
         </div>
       </section>
 
-      <section class="section" id="architecture">
+      <section class="tile tile-light" id="architecture">
         <div class="container">
-          <div class="section-header">
-            <h2>OAuth Data Flow &amp; Security / 데이터 흐름 및 보안 구조</h2>
+          <div class="section-head">
+            <h2>Privacy by architecture.</h2>
             <p>
-              All authentication tokens and API query results stay strictly on the operator&apos;s
-              local workstation. This public website never receives credentials or Google user data.
+              Authentication tokens and keyword planning responses never pass through this public
+              website. Everything runs directly on the operator&apos;s local workstation.
             </p>
           </div>
 
-          <ol class="steps">
+          <ol class="flow-grid">
             <li>
-              <h3>Operator OAuth Consent</h3>
+              <h3>Operator OAuth 2.0</h3>
               <p>
-                The operator authorizes their own Google Ads account via Desktop OAuth 2.0
-                (<code>https://www.googleapis.com/auth/adwords</code>). No external users sign in.
+                The operator authorizes their own Google Ads account via Desktop OAuth 2.0 using
+                <code>https://www.googleapis.com/auth/adwords</code>. External users cannot sign in.
               </p>
             </li>
             <li>
-              <h3>Local Token Storage</h3>
+              <h3>Restricted Local Storage</h3>
               <p>
-                OAuth client credentials and refresh tokens are stored outside Git inside local
-                permission-restricted files (<code>0600</code> / <code>0700</code>) on macOS.
+                OAuth credentials and refresh tokens are kept solely in owner-restricted local files
+                outside source control and never uploaded to public servers.
               </p>
             </li>
             <li>
-              <h3>Keyword Planning Read</h3>
+              <h3>Rate-Limited Reads</h3>
               <p>
-                The local CLI calls <code>KeywordPlanIdeaService</code> at a rate-limited 1 QPS to
-                retrieve text keyword candidates and monthly estimated search volumes.
+                The local client calls <code>KeywordPlanIdeaService</code> under conservative rate
+                limits to retrieve text keyword ideas and estimated search metrics.
               </p>
             </li>
             <li>
-              <h3>Zero Third-Party Sharing</h3>
+              <h3>Zero Third-Party Transfer</h3>
               <p>
-                Results are cached locally in SQLite for the operator only and are never sold,
-                shared, transmitted to this website, or used to train general AI/ML models.
+                Retrieved metrics remain private to the operator and are never sold, shared with
+                third parties, or used to train generalized AI or ML models.
               </p>
             </li>
           </ol>
         </div>
       </section>
 
-      <section class="section" id="compliance">
+      <section class="tile tile-parchment" id="compliance">
         <div class="container">
-          <div class="section-header">
-            <h2>Google API Compliance &amp; FAQ / 정책 준수 및 자주 묻는 질문</h2>
+          <div class="section-head">
+            <h2>Policy compliance and FAQ.</h2>
             <p>
-              Keyword Discovery complies with the
+              Keyword Discovery adheres to the
               <a href="https://developers.google.com/terms/api-services-user-data-policy">
                 Google API Services User Data Policy
               </a>
@@ -276,38 +306,37 @@
               <summary>Who uses Keyword Discovery and does this website require login?</summary>
               <div class="accordion-body">
                 <p>
-                  Keyword Discovery is an internal desktop/CLI tool used exclusively by its operator
-                  (ragtimelab) with the operator&apos;s own Google Ads account. This website
-                  (<code>https://817650294.xyz/</code>) is a publicly accessible informational site
-                  with no login wall and no user accounts.
+                  Keyword Discovery is an internal single-operator research tool used exclusively
+                  with the operator&apos;s own authorized Google Ads account. This public website
+                  (<code>https://817650294.xyz/</code>) is an informational site with no login wall,
+                  no user registration, and no tracking cookies.
                 </p>
               </div>
             </details>
 
             <details>
-              <summary>What exact Google user data does Keyword Discovery access?</summary>
+              <summary>What Google user data does Keyword Discovery access?</summary>
               <div class="accordion-body">
                 <p>
-                  Only the operator&apos;s Google Ads customer ID, account currency code, OAuth
-                  tokens for API calls, and text keyword planning metrics returned by
-                  <code>KeywordPlanIdeaService</code>. It does not access Gmail, Drive, Photos, or
-                  any media assets, and does not generate or process images or video.
+                  Only the operator&apos;s Google Ads customer ID, account currency code, OAuth 2.0
+                  tokens required for API requests, and text keyword planning estimates returned by
+                  <code>KeywordPlanIdeaService</code>. It never requests access to Gmail, Drive,
+                  Photos, Contacts, Calendar, or any media assets.
                 </p>
               </div>
             </details>
 
             <details>
-              <summary>How can access be revoked and stored data deleted?</summary>
+              <summary>How can API access be revoked and stored data deleted?</summary>
               <div class="accordion-body">
                 <p>
                   Access can be revoked at any time from
                   <a href="https://myaccount.google.com/connections">
                     Google Account Third-Party Connections
                   </a>
-                  and local configuration files and SQLite records can be deleted immediately from
-                  the operator&apos;s macOS machine. See the full
-                  <a href="/privacy/">Privacy Policy</a> or email
-                  <a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a>.
+                  . Locally stored credentials and cached keyword research snapshots can be deleted
+                  immediately from the operator&apos;s workstation. See the
+                  <a href="/privacy/">Privacy Policy</a> for full details.
                 </p>
               </div>
             </details>
@@ -317,15 +346,46 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <strong>Keyword Discovery</strong> · Operated by ragtimelab ·
-          <a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3>Keyword Discovery</h3>
+            <ul>
+              <li><a href="/">Overview</a></li>
+              <li><a href="#capabilities">Capabilities</a></li>
+              <li><a href="#preview">Sample Output</a></li>
+              <li><a href="#architecture">Data &amp; Security</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Legal &amp; Policy</h3>
+            <ul>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Service</a></li>
+              <li><a href="#compliance">Compliance FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Google Standards</h3>
+            <ul>
+              <li>
+                <a href="https://developers.google.com/terms/api-services-user-data-policy">
+                  Google API User Data Policy
+                </a>
+              </li>
+              <li>
+                <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>
+              </li>
+              <li>
+                <a href="https://myaccount.google.com/connections">Manage Google Connections</a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-links">
-          <a href="/">Overview</a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms of Service</a>
+
+        <div class="footer-legal">
+          <span>Keyword Discovery · Private Google Ads Keyword Planning Tool</span>
+          <span>Documentation site · No login or visitor tracking</span>
         </div>
       </div>
     </footer>
