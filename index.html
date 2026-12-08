@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Keyword Discovery — Google Ads &amp; Search Demand Research Tool</title>
+    <meta
+      name="description"
+      content="Keyword Discovery is an operator-only keyword research and search demand comparison tool using the Google Ads API KeywordPlanIdeaService for search campaign planning and content research."
+    />
+    <link rel="canonical" href="https://817650294.xyz/" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img
+            class="brand-mark"
+            src="/assets/favicon.svg"
+            alt=""
+            width="30"
+            height="30"
+          />
+          <span>Keyword Discovery</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="/" aria-current="page">Overview</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#architecture">Data &amp; Security</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Operator-Only Keyword Planning Tool · Google Ads API</span>
+            <h1>Keyword Discovery</h1>
+            <p class="hero-lead">
+              <strong>Keyword Discovery</strong> is a personal macOS CLI and desktop keyword
+              research application built and operated by <strong>ragtimelab</strong> to compare
+              search demand across Google and Naver and plan Google Ads search campaigns.
+            </p>
+            <p class="hero-sub">
+              <strong>Keyword Discovery</strong>는 운영자(ragtimelab) 1인이 자신의 macOS 환경에서
+              Google Ads API와 네이버 검색광고 데이터를 비교해 검색 광고 캠페인 키워드 후보와
+              콘텐츠 주제를 조사하는 읽기 전용 내부 도구입니다. 본 공개 안내 사이트는 로그인을
+              요구하지 않으며 사용자 데이터를 수집하지 않습니다.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/privacy">Privacy Policy / 개인정보처리방침</a>
+              <a class="btn btn-secondary" href="#architecture">How Data Is Handled</a>
+              <a class="btn btn-secondary" href="/terms">Terms of Service</a>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-label="Application overview">
+            <h2>Application Profile</h2>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Application Name</dt>
+                <dd>Keyword Discovery</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Operator</dt>
+                <dd>ragtimelab (Single Operator)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Google API Scope</dt>
+                <dd><code>adwords</code> (Planning Read-Only)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Runtime</dt>
+                <dd>Local macOS CLI &amp; SQLite</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Public Web Login</dt>
+                <dd><span class="badge-ok">None Required</span></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Support Contact</dt>
+                <dd><a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="container">
+          <div class="section-header">
+            <h2>Core Capabilities / 핵심 기능</h2>
+            <p>
+              Keyword Discovery uses official keyword planning endpoints strictly for research and
+              campaign preparation on the operator&apos;s own Google Ads account.
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <span class="card-tag">Google Ads API</span>
+              <h3>Keyword Idea Generation</h3>
+              <p>
+                Queries <code>KeywordPlanIdeaService.GenerateKeywordIdeas</code> for Korean and
+                regional seed terms to discover relevant search candidates for Google Ads search
+                campaigns.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">12-Month Demand</span>
+              <h3>Historical Search Volume Metrics</h3>
+              <p>
+                Queries <code>KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics</code> to
+                inspect 12-month monthly estimated search volume, competition indices, and
+                top-of-page bid ranges.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Cross-Engine</span>
+              <h3>Google &amp; Naver Demand Comparison</h3>
+              <p>
+                Normalizes Google Ads keyword metrics alongside Naver Search Ads and Data Lab trend
+                signals to prioritize high-intent topics for owned WordPress and Naver channels.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Strict Boundary</span>
+              <h3>Read-Only Planning Scope</h3>
+              <p>
+                Does not create or mutate campaigns, budgets, or billing settings via API. All ad
+                delivery and billing controls remain managed directly inside the official Google Ads
+                console.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="preview">
+        <div class="container">
+          <div class="section-header">
+            <h2>Local Research Output Preview / 로컬 조사 출력 예시</h2>
+            <p>
+              Illustrative sample of the local CLI comparison view used by the operator to evaluate
+              campaign keywords and editorial subtopics (KR · Korean · Google Search).
+            </p>
+          </div>
+
+          <div class="preview-shell">
+            <div class="preview-bar">
+              <span class="preview-cmd">co expand &quot;실손보험&quot; --google</span>
+              <span class="preview-note">Illustrative sample · Runs locally on operator macOS</span>
+            </div>
+
+            <div
+              class="table-wrapper"
+              tabindex="0"
+              role="region"
+              aria-labelledby="sample-table-caption"
+            >
+              <table class="data-table">
+                <caption id="sample-table-caption">
+                  Sample normalized keyword demand comparison between Google Ads Keyword Planning
+                  estimates and Naver Search Ads monthly query counts.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Candidate Keyword</th>
+                    <th scope="col">Google Avg/mo</th>
+                    <th scope="col">Naver PC+MO/mo</th>
+                    <th scope="col">Competition</th>
+                    <th scope="col">Planning Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">실손보험</th>
+                    <td class="num">5,400</td>
+                    <td class="num">21,140</td>
+                    <td>High</td>
+                    <td>Broad seed term</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">실손보험 청구서류</th>
+                    <td class="num">1,000</td>
+                    <td class="num">3,030</td>
+                    <td>Medium</td>
+                    <td>Search campaign &amp; guide candidate</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">실손보험 청구기간</th>
+                    <td class="num">390</td>
+                    <td class="num">1,420</td>
+                    <td>Low</td>
+                    <td>Long-tail subtopic candidate</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="architecture">
+        <div class="container">
+          <div class="section-header">
+            <h2>OAuth Data Flow &amp; Security / 데이터 흐름 및 보안 구조</h2>
+            <p>
+              All authentication tokens and API query results stay strictly on the operator&apos;s
+              local workstation. This public website never receives credentials or Google user data.
+            </p>
+          </div>
+
+          <ol class="steps">
+            <li>
+              <h3>Operator OAuth Consent</h3>
+              <p>
+                The operator authorizes their own Google Ads account via Desktop OAuth 2.0
+                (<code>https://www.googleapis.com/auth/adwords</code>). No external users sign in.
+              </p>
+            </li>
+            <li>
+              <h3>Local Token Storage</h3>
+              <p>
+                OAuth client credentials and refresh tokens are stored outside Git inside local
+                permission-restricted files (<code>0600</code> / <code>0700</code>) on macOS.
+              </p>
+            </li>
+            <li>
+              <h3>Keyword Planning Read</h3>
+              <p>
+                The local CLI calls <code>KeywordPlanIdeaService</code> at a rate-limited 1 QPS to
+                retrieve text keyword candidates and monthly estimated search volumes.
+              </p>
+            </li>
+            <li>
+              <h3>Zero Third-Party Sharing</h3>
+              <p>
+                Results are cached locally in SQLite for the operator only and are never sold,
+                shared, transmitted to this website, or used to train general AI/ML models.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="compliance">
+        <div class="container">
+          <div class="section-header">
+            <h2>Google API Compliance &amp; FAQ / 정책 준수 및 자주 묻는 질문</h2>
+            <p>
+              Keyword Discovery complies with the
+              <a href="https://developers.google.com/terms/api-services-user-data-policy">
+                Google API Services User Data Policy
+              </a>
+              (including Limited Use requirements) and the
+              <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>.
+            </p>
+          </div>
+
+          <div class="accordion">
+            <details open>
+              <summary>Who uses Keyword Discovery and does this website require login?</summary>
+              <div class="accordion-body">
+                <p>
+                  Keyword Discovery is an internal desktop/CLI tool used exclusively by its operator
+                  (ragtimelab) with the operator&apos;s own Google Ads account. This website
+                  (<code>https://817650294.xyz/</code>) is a publicly accessible informational site
+                  with no login wall and no user accounts.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>What exact Google user data does Keyword Discovery access?</summary>
+              <div class="accordion-body">
+                <p>
+                  Only the operator&apos;s Google Ads customer ID, account currency code, OAuth
+                  tokens for API calls, and text keyword planning metrics returned by
+                  <code>KeywordPlanIdeaService</code>. It does not access Gmail, Drive, Photos, or
+                  any media assets, and does not generate or process images or video.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>How can access be revoked and stored data deleted?</summary>
+              <div class="accordion-body">
+                <p>
+                  Access can be revoked at any time from
+                  <a href="https://myaccount.google.com/connections">
+                    Google Account Third-Party Connections
+                  </a>
+                  and local configuration files and SQLite records can be deleted immediately from
+                  the operator&apos;s macOS machine. See the full
+                  <a href="/privacy">Privacy Policy</a> or email
+                  <a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a>.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Keyword Discovery</strong> · Operated by ragtimelab ·
+          <a href="mailto:ragtimelab@gmail.com">ragtimelab@gmail.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Overview</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
