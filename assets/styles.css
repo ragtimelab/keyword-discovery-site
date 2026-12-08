@@ -839,8 +839,8 @@ code {
 
 .flow-grid li {
   counter-increment: flow-step;
-  background: var(--bg-parchment);
-  border: 1px solid var(--hairline-subtle);
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
   border-radius: var(--rounded-lg);
   padding: var(--space-lg);
 }
@@ -882,8 +882,8 @@ code {
 }
 
 .accordion details {
-  background: var(--surface-card);
-  border: 1px solid var(--hairline);
+  background: var(--bg-parchment);
+  border: 1px solid var(--hairline-subtle);
   border-radius: var(--rounded-lg);
   overflow: hidden;
 }
